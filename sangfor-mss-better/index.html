@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="面向企业管理层和 IT 负责人的 MSS 托管运营风险沟通页，包含勒索事件查询、经营风险量化和 AI 风险画像。" />
+  <title>AI 时代下，不要安全脱管，要安全托管</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f4c9a'/%3E%3Cpath d='M18 34c8-18 20-18 28 0-8 16-20 16-28 0Z' fill='%239ff2d0'/%3E%3Cpath d='M22 32h20M32 22v20' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/sangfor-security-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" data-elevated="false">
+    <a class="brand" href="#top" aria-label="回到首页">
+      <img src="assets/sangfor-security-logo.png" alt="深信服科技 深信服智安全" />
+      <span>AI 安全运营中枢</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">菜单</button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="#ai-risk">AI 风险</a>
+      <a href="#events">事件查询</a>
+      <a href="#mss">托管方案</a>
+      <a href="#value">运营价值</a>
+      <a href="#cases">行业场景</a>
+      <a href="#roi">投入产出</a>
+      <a href="#selfcheck">风险自评</a>
+      <a class="nav-cta" href="#next">预约体检</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">AI 安全运营托管中枢</p>
+        <h1>让 AI 攻击被看见，让安全运营持续实时在线。</h1>
+        <p class="hero-lead">以 AI 研判、专家值守和自动化闭环为核心，把资产、漏洞、告警、事件和经营汇报连接成一套可持续运行的安全运营体系。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#events">检索勒索事件图谱</a>
+          <a class="button secondary" href="#roi">测算经营暴露值</a>
+        </div>
+        <dl class="hero-metrics" aria-label="关键风险指标">
+          <div><dt id="metricEvents">0</dt><dd>风险事件样本</dd></div>
+          <div><dt>7×24</dt><dd>AI 托管值守</dd></div>
+          <div><dt>30 秒</dt><dd>风险画像生成</dd></div>
+        </dl>
+      </div>
+      <div class="hero-panel reveal" aria-label="安全运营态势示意">
+        <div class="panel-topline">
+          <span>AI SOC 运营态势</span>
+          <strong>实时在线</strong>
+        </div>
+        <div class="radar-card">
+          <div class="radar-ring"><span></span></div>
+          <div>
+            <p>当前策略</p>
+            <h2>把碎片告警升级为可追踪、可处置、可汇报的运营闭环。</h2>
+          </div>
+        </div>
+        <div class="signal-grid">
+          <article><span>01</span><b>攻击面感知</b><em>公网入口、账号风险、漏洞暴露</em></article>
+          <article><span>02</span><b>AI 辅助研判</b><em>压缩噪声，识别攻击链路</em></article>
+          <article><span>03</span><b>联动处置</b><em>隔离、封禁、修复、复盘</em></article>
+          <article><span>04</span><b>经营汇报</b><em>把技术风险翻译成经营影响</em></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-risk" class="section-shell compact">
+      <div class="section-heading reveal">
+        <p class="eyebrow">AI 攻击面</p>
+        <h2>AI 让攻击链自动化，企业要升级的是安全运营系统。</h2>
+        <p>生成式 AI 和自动化工具正在降低攻击成本。企业真正要补的，不是再堆设备，而是把“看见、判断、处置、复盘、汇报”变成持续运行的机制。</p>
+      </div>
+      <div class="risk-timeline reveal">
+        <article><b>自动化扫描</b><span>公网资产、VPN、OA、ERP、远程运维入口持续被探测。</span></article>
+        <article><b>夜间突破</b><span>非工作时间响应慢，攻击者更容易完成横向扩散。</span></article>
+        <article><b>勒索投放</b><span>核心服务器、文件共享和业务系统被加密后，经营直接停摆。</span></article>
+        <article><b>责任追踪</b><span>管理层需要解释影响、修复动作和复盘结果。</span></article>
+      </div>
+    </section>
+
+    <section id="pain" class="section-shell split-section">
+      <div class="visual-card reveal">
+        <img src="assets/ransomware-risk.png" alt="勒索风险影响示意图" loading="lazy" />
+      </div>
+      <div class="split-copy reveal">
+        <p class="eyebrow">业务韧性</p>
+        <h2>勒索攻击最终打的是业务连续性。</h2>
+        <p>勒索不只是服务器被加密，而是订单、产线、交付、回款和客户信任一起承压。安全运营要提前把恢复路径、处置责任和汇报证据准备好。</p>
+        <ul class="check-list">
+          <li>核心业务中断，生产、交付、回款受影响</li>
+          <li>备份不可用，恢复周期被动拉长</li>
+          <li>缺少处置记录，复盘和审计没有依据</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="events" class="section-shell events-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">事件情报检索</p>
+        <h2>用相似事件反推企业自己的攻击面缺口。</h2>
+        <p>基于脱敏样本按行业、地域和失陷原因检索，让管理层快速看到“同类企业为什么中招、影响多大、该补哪里”。</p>
+      </div>
+      <div class="filter-card reveal">
+        <label>行业<select id="industryFilter"></select></label>
+        <label>城市 / 地域<select id="regionFilter"></select></label>
+        <label>主要失陷原因<select id="causeFilter"></select></label>
+      </div>
+      <div class="event-toolbar reveal">
+        <strong id="eventSummary">正在匹配事件</strong>
+        <a href="assets/events.js" target="_blank" rel="noreferrer">打开事件库</a>
+      </div>
+      <div class="event-list reveal" id="eventList" aria-live="polite"></div>
+    </section>
+
+    <section id="mss" class="section-shell compact">
+      <div class="section-heading reveal">
+        <p class="eyebrow">MSS 托管运营</p>
+        <h2>从安全设备堆叠，升级为 AI 驱动的运营闭环。</h2>
+        <p>把安全设备、云端能力和专家团队连接起来，形成持续监测、AI 辅助研判、联动处置和结果闭环。</p>
+      </div>
+      <div class="capability-grid reveal">
+        <article><span>看得见</span><h3>统一安全状态</h3><p>资产、漏洞、告警、事件和处置结果统一呈现。</p></article>
+        <article><span>有人管</span><h3>专家持续值守</h3><p>覆盖夜间和节假日，降低发现晚、处置慢的风险。</p></article>
+        <article><span>处置快</span><h3>从告警到闭环</h3><p>帮助客户确认攻击、压制扩散、推动修复并复盘。</p></article>
+        <article><span>说得清</span><h3>管理层可汇报</h3><p>把技术事件翻译成业务影响、风险等级和改进动作。</p></article>
+      </div>
+    </section>
+
+    <section id="value" class="section-shell value-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">运营价值</p>
+        <h2>把安全预算转化为可视、可管、可汇报的风险下降。</h2>
+      </div>
+      <div class="value-lanes reveal">
+        <article><b>从买设备到买效果</b><p>持续监测、AI 辅助研判、事件处置和报告闭环，让投入不只停留在采购清单。</p></article>
+        <article><b>补齐 7×24 短板</b><p>夜间和假期是勒索高发窗口，托管运营让关键时段有人响应。</p></article>
+        <article><b>降低恢复成本</b><p>越早发现和隔离，越能减少横向扩散、系统重建和业务停摆。</p></article>
+        <article><b>支撑审计汇报</b><p>形成可追踪的处置记录和管理报告，便于向老板、客户和监管解释。</p></article>
+      </div>
+    </section>
+
+    <section id="cases" class="section-shell cases-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">行业场景</p>
+        <h2>把 AI 安全运营落到真实业务场景里。</h2>
+      </div>
+      <div class="case-stack reveal">
+        <article><span>制造业</span><h3>核心系统防勒索</h3><p>围绕 ERP、MES、文件服务器和远程运维入口持续监测，异常出现后快速通报、遏制和推动修复。</p></article>
+        <article><span>供应链企业</span><h3>客户信任与审计支撑</h3><p>把安全托管报告纳入客户审计材料，证明风险有监测、有处置、有闭环。</p></article>
+        <article><span>集团型企业</span><h3>多分支统一运营</h3><p>统一管理总部和分支机构安全状态，避免边缘站点成为勒索突破口。</p></article>
+      </div>
+    </section>
+
+    <section id="roi" class="section-shell roi-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">经营风险量化</p>
+        <h2>把勒索停摆风险量化成管理层能决策的数字。</h2>
+        <p>用营收、中断天数和托管投入快速形成预算讨论口径，避免安全投入只停留在技术感知。</p>
+      </div>
+      <div class="roi-box reveal">
+        <form class="roi-form" onsubmit="return false;">
+          <label>年营收（万元）<input id="revenue" type="number" min="0" step="100" value="40000" /></label>
+          <label>核心业务中断天数<input id="days" type="number" min="0" step="0.5" value="2" /></label>
+          <label>勒索发生周期<select id="cycle"><option value="2">2 年中一次勒索</option><option value="3" selected>3 年中一次勒索</option><option value="5">5 年中一次勒索</option></select></label>
+          <label>年度安全托管投入（万元）<input id="investment" type="number" min="0" step="1" value="60" /></label>
+        </form>
+        <div class="roi-output">
+          <div><span>日均营收</span><strong id="dailyRevenue">0</strong></div>
+          <div><span>单次中断损失</span><strong id="loss">0</strong></div>
+          <div><span id="cycleInvestLabel">周期托管投入</span><strong id="cycleInvest">0</strong></div>
+          <div class="ratio-card"><span id="ratioLabel">损失 / 投入</span><strong id="ratio">0 倍</strong></div>
+        </div>
+      </div>
+      <p class="formula reveal" id="roiFormula">输入数据后自动生成本次测算过程。</p>
+      <p class="note reveal" id="roiNote">测算用于形成管理层讨论口径，实际损失还应结合订单违约、客户流失、数据泄露、恢复人力和品牌影响综合评估。</p>
+    </section>
+
+    <section id="selfcheck" class="section-shell selfcheck-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">AI 风险画像</p>
+        <h2>用 30 秒生成企业勒索暴露画像。</h2>
+      </div>
+      <div class="selfcheck-layout reveal">
+        <div class="score-board">
+          <div><strong id="impactScore">0</strong><span>综合影响分</span></div>
+          <div><strong id="riskScore">0</strong><span>项命中</span></div>
+          <p id="riskResult">先勾选企业当前情况，系统会自动给出建议。</p>
+        </div>
+        <div class="checklist" id="checklist">
+          <label><input type="checkbox" data-weight="18" /> 年营收超过 4 亿，单日停摆损失较高</label>
+          <label><input type="checkbox" data-weight="14" /> 有 ERP、MES、OA、文件服务器等核心系统</label>
+          <label><input type="checkbox" data-weight="16" /> 存在 VPN、远程桌面、堡垒机或远程运维入口</label>
+          <label><input type="checkbox" data-weight="12" /> 夜间和节假日没有专人持续看告警</label>
+          <label><input type="checkbox" data-weight="14" /> 备份恢复没有定期演练</label>
+          <label><input type="checkbox" data-weight="12" /> 终端、服务器或账号权限长期缺少盘点</label>
+          <label><input type="checkbox" data-weight="14" /> 客户审计或监管要求能说明安全处置闭环</label>
+        </div>
+      </div>
+    </section>
+
+    <section id="next" class="section-shell next-section">
+      <div class="next-card reveal">
+        <div>
+          <p class="eyebrow">行动路径</p>
+          <h2>先完成攻击面体检，再进入托管运营闭环。</h2>
+          <p>如果命中多项风险，建议先梳理公网暴露、高危漏洞、弱口令、终端风险和备份恢复短板，再把高风险资产纳入持续托管运营。</p>
+        </div>
+        <div class="next-actions">
+          <a class="button primary" href="mailto:security@example.com?subject=MSS安全体检咨询">预约攻击面体检</a>
+          <a class="button secondary" href="#faq">查看常见问题</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-shell faq-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>常见问题</h2>
+      </div>
+      <details open><summary>已经有防火墙和杀毒软件了，为什么还需要 MSS？</summary><p>防火墙和杀毒软件解决的是“有没有安全能力”，MSS 解决的是“有没有人持续运营”。设备买了但告警没人看，风险仍然会积累。</p></details>
+      <details><summary>MSS 会不会替代企业 IT 团队？</summary><p>不会。MSS 更像外部专家班组，负责持续监测、研判和协同处置，内部 IT 仍负责业务系统、权限和变更落地。</p></details>
+      <details><summary>经营风险量化为什么只算中断损失？</summary><p>这是最容易被管理层理解的基础口径。实际还要叠加订单违约、数据泄露、恢复人力、品牌影响和客户流失。</p></details>
+      <details><summary>事件库里的案例能直接对外引用吗？</summary><p>页面展示的是脱敏摘要，适合现场风险沟通。对外正式引用前应确认数据来源、授权范围和客户隐私要求。</p></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>AI 时代下，不要安全脱管，要安全托管。用于客户现场风险沟通与方案评估。</p>
+    <a href="#top">回到顶部</a>
+  </footer>
+
+  <script src="assets/events.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

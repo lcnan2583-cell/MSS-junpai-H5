@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI时代下，不要安全脱管，要安全托管</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9e0ea;
+      --soft: #f6f8fb;
+      --blue: #0f4c9a;
+      --blue-2: #1d65c1;
+      --cyan: #0f8aa8;
+      --red: #d92d20;
+      --red-soft: #fff1f0;
+      --green: #11845b;
+      --green-soft: #eefaf4;
+      --gold: #a15c07;
+      --gold-soft: #fff7e8;
+      --shadow: 0 16px 42px rgba(24, 39, 75, .10);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: linear-gradient(180deg, rgba(15, 76, 154, .06), rgba(255, 255, 255, 0) 390px), #fff;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 410px minmax(0, 1fr);
+      align-items: center;
+      gap: 20px;
+      min-height: 76px;
+      padding: 10px 32px;
+      border-bottom: 1px solid rgba(217, 224, 234, .9);
+      background: rgba(255, 255, 255, .96);
+      backdrop-filter: blur(16px);
+    }
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      font-weight: 900;
+      color: #0b2f66;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .brand-logo-img {
+      display: block;
+      width: 220px;
+      height: auto;
+      flex: 0 0 auto;
+    }
+    .brand-title {
+      min-width: 0;
+      color: #0b2f66;
+      font-size: 17px;
+      line-height: 1.2;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .sangfor-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #0b397c;
+    }
+    .sangfor-mark {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f4c9a, #0f8aa8);
+      box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .45), 0 0 0 1px rgba(15, 76, 154, .12);
+    }
+    .sangfor-mark::before {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      left: 7px;
+      top: 7px;
+      border-radius: 50%;
+      background: #42d392;
+    }
+    .sangfor-text {
+      display: grid;
+      gap: 0;
+      line-height: 1.05;
+    }
+    .sangfor-text b {
+      color: #111827;
+      font-size: 18px;
+      letter-spacing: .04em;
+    }
+    .sangfor-text span {
+      color: #0b397c;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      gap: 2px;
+      min-width: 0;
+      color: #475467;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      flex: 0 0 auto;
+      padding: 8px 7px;
+      border-radius: 8px;
+    }
+    .nav a:nth-child(2) { background: #eef5ff; color: var(--blue); }
+    .nav a:hover { background: #eef4ff; color: var(--blue); }
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 70px 28px 38px;
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+      gap: 34px;
+      align-items: center;
+    }
+    .hero-copy {
+      max-width: none;
+    }
+    .eyebrow {
+      width: fit-content;
+      padding: 6px 10px;
+      border: 1px solid #b6cff5;
+      border-radius: 999px;
+      background: #eef5ff;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    h1 {
+      margin: 18px 0 14px;
+      color: #111827;
+      font-size: clamp(34px, 5.2vw, 62px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+    .lead {
+      max-width: 660px;
+      margin: 0;
+      color: #475467;
+      font-size: 19px;
+      line-height: 1.72;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .button.primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(15, 76, 154, .20);
+    }
+    .button.secondary {
+      background: #fff;
+      color: var(--blue);
+      border-color: #b6cff5;
+    }
+    .button:hover { transform: translateY(-1px); }
+
+    .principle {
+      padding: 28px;
+      border: 1px solid #dce6f4;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .principle p {
+      margin: 0;
+      color: #43516a;
+      font-size: 24px;
+      line-height: 1.72;
+      font-weight: 800;
+    }
+    .principle strong { color: #0b2f66; }
+    .principle-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .principle-list span {
+      padding: 12px;
+      border: 1px solid #e1e9f5;
+      border-radius: 7px;
+      background: #f8fbff;
+      color: #0b397c;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 54px 28px;
+    }
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.16;
+      color: #111827;
+    }
+    .section-title p {
+      max-width: 580px;
+      margin: 0;
+      color: #667085;
+      line-height: 1.7;
+    }
+
+    .risk-panel,
+    .event-panel,
+    .intro-panel,
+    .roi-box,
+    .faq-item,
+    .case-card,
+    .step-card,
+    .value-card,
+    .pain-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(24, 39, 75, .05);
+    }
+
+    .risk-panel { overflow: hidden; box-shadow: var(--shadow); }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      color: #fff;
+      background: linear-gradient(135deg, #0b397c, #0f8aa8);
+    }
+    .panel-head h2 { margin: 0; font-size: 20px; line-height: 1.35; }
+    .panel-head p { margin: 5px 0 0; color: rgba(255, 255, 255, .84); font-size: 13px; }
+    .score-stack {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .score-badge {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .26);
+      text-align: center;
+    }
+    .score-badge strong { display: block; font-size: 28px; line-height: 1; }
+    .score-badge span { display: block; margin-top: 4px; font-size: 12px; opacity: .88; }
+    .score-badge.impact {
+      width: 96px;
+      height: 96px;
+      background: rgba(255, 255, 255, .22);
+    }
+    .score-badge.impact strong { font-size: 34px; }
+    .checklist { display: grid; gap: 10px; padding: 18px; }
+    .check-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      min-height: 58px;
+      padding: 12px;
+      border: 1px solid #e5eaf2;
+      border-radius: 7px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .check-item:hover { border-color: #b6cff5; background: #f8fbff; }
+    .check-item input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--blue); cursor: pointer; }
+    .check-title { margin: 0; font-weight: 900; color: #172033; }
+    .check-desc { margin: 4px 0 0; color: #667085; font-size: 13px; line-height: 1.45; }
+    .result {
+      margin: 0 18px 18px;
+      padding: 14px 16px;
+      border-radius: 7px;
+      background: var(--gold-soft);
+      border: 1px solid #ffd79a;
+      color: #5f3b08;
+      line-height: 1.5;
+    }
+    .result.strong { background: var(--red-soft); border-color: #ffb3ac; color: #8a1f17; }
+    .result.good { background: var(--green-soft); border-color: #a8e7cc; color: #0f5f43; }
+
+    .pain-grid,
+    .value-grid,
+    .case-grid,
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pain-card,
+    .value-card,
+    .case-card,
+    .step-card { padding: 22px; }
+    .pain-card strong,
+    .value-card strong,
+    .case-card strong,
+    .step-card strong {
+      display: block;
+      margin-bottom: 10px;
+      color: #0b2f66;
+      font-size: 20px;
+    }
+    .pain-card p,
+    .value-card p,
+    .case-card p,
+    .step-card p {
+      margin: 0;
+      color: #556070;
+      line-height: 1.7;
+    }
+    .pain-card.alert {
+      border-color: #ffb3ac;
+      background: linear-gradient(180deg, #fff, #fff7f6);
+    }
+    .pain-card.alert strong { color: #a4241a; }
+
+    .ai-panel {
+      padding: 24px;
+      border-radius: var(--radius);
+      background: radial-gradient(circle at 50% 0%, rgba(29, 101, 193, .35), transparent 42%), linear-gradient(135deg, #07162c, #0b203e 52%, #081424);
+      color: #fff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ai-card {
+      min-height: 190px;
+      padding: 18px;
+      border: 1px solid rgba(96, 165, 250, .36);
+      border-radius: 8px;
+      background: rgba(8, 22, 44, .74);
+      box-shadow: inset 0 0 28px rgba(29, 101, 193, .10);
+    }
+    .ai-card em {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 14px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, .14);
+      color: #ff6666;
+      font-style: normal;
+      font-weight: 900;
+      border: 1px solid rgba(239, 68, 68, .36);
+    }
+    .ai-card strong {
+      display: block;
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 20px;
+    }
+    .ai-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, .74);
+      line-height: 1.68;
+    }
+    .ai-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .ai-stats span {
+      padding: 12px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .08);
+      color: rgba(255, 255, 255, .86);
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .visual-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .5fr);
+      gap: 20px;
+      align-items: center;
+      padding: 18px;
+      border: 1px solid #dce6f4;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .visual-panel img {
+      width: 100%;
+      border: 1px solid #e5eaf2;
+      border-radius: 7px;
+      display: block;
+    }
+    .quote {
+      padding: 18px 20px;
+      border-left: 6px solid var(--blue);
+      border-radius: 7px;
+      background: #f2f6fc;
+      color: #334155;
+      font-size: 20px;
+      line-height: 1.75;
+      font-weight: 900;
+    }
+    .visual-section {
+      max-width: 1380px;
+      padding-top: 36px;
+    }
+
+    .event-panel { padding: 24px; }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .filter label {
+      display: block;
+      margin-bottom: 8px;
+      color: #475467;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .filter select,
+    .roi-field input,
+    .roi-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+    .filter select:focus,
+    .roi-field input:focus,
+    .roi-field select:focus {
+      border-color: #87b7f5;
+      box-shadow: 0 0 0 4px rgba(29, 101, 193, .10);
+    }
+    .event-summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      color: #667085;
+      line-height: 1.5;
+    }
+    .event-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .event-card {
+      padding: 16px;
+      border: 1px solid #e3e9f3;
+      border-radius: 7px;
+      background: #f8fbff;
+    }
+    .event-card strong {
+      display: block;
+      color: #0b2f66;
+      font-size: 18px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .event-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #e8f2ff;
+      color: #0f4c9a;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .tag.loss-tag {
+      background: #fff4df;
+      color: #9a5b00;
+      border: 1px solid #ffd59b;
+    }
+    .event-card p { margin: 0; color: #526071; line-height: 1.65; }
+
+    .intro-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 20px;
+      padding: 24px;
+      background: linear-gradient(135deg, #fff, #f7fbff);
+    }
+    .intro-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .intro-point {
+      padding: 16px;
+      border: 1px solid #e1e9f5;
+      border-radius: 7px;
+      background: #fff;
+    }
+    .intro-point strong { display: block; margin-bottom: 8px; color: #0b2f66; }
+    .intro-point p { margin: 0; color: #556070; line-height: 1.6; }
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      border-radius: 7px;
+      background: #0b2f66;
+      color: #fff;
+    }
+    .video-card strong { font-size: 21px; }
+    .video-card p { margin: 10px 0 0; color: rgba(255, 255, 255, .78); line-height: 1.65; }
+    .mss-video-frame {
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .08);
+    }
+    .mss-video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #081a35;
+    }
+
+    .value-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .value-card { min-height: 184px; }
+
+    .roi-box {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .roi-form { display: grid; gap: 14px; }
+    .roi-field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #475467;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .roi-output {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .metric {
+      padding: 18px;
+      border-radius: 7px;
+      background: var(--soft);
+      border: 1px solid #e3e9f3;
+    }
+    .metric span { display: block; color: #667085; font-size: 13px; font-weight: 800; }
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      color: #0b2f66;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.1;
+    }
+    .metric.important { background: var(--red-soft); border-color: #ffb3ac; }
+    .metric.important strong { color: #a4241a; }
+    .roi-note {
+      grid-column: 1 / -1;
+      padding: 16px 18px;
+      border-left: 6px solid var(--green);
+      background: var(--green-soft);
+      border-radius: 7px;
+      color: #0f5f43;
+      line-height: 1.65;
+      font-weight: 800;
+    }
+    .roi-logic {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid #cfe0f6;
+      border-radius: 7px;
+      background: #f5f9ff;
+    }
+    .roi-logic strong {
+      color: #0b2f66;
+      font-size: 18px;
+    }
+    .roi-logic ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .roi-logic li {
+      padding: 12px;
+      border: 1px solid #dde9f8;
+      border-radius: 7px;
+      background: #fff;
+      color: #475467;
+      line-height: 1.55;
+      font-weight: 800;
+    }
+    .roi-logic li b {
+      display: block;
+      color: #0f4c9a;
+      margin-bottom: 4px;
+    }
+    .roi-formula {
+      padding: 14px 16px;
+      border-radius: 7px;
+      background: #fff;
+      color: #334155;
+      line-height: 1.65;
+      font-weight: 900;
+    }
+
+    .case-card small {
+      display: block;
+      margin-bottom: 8px;
+      color: #667085;
+      font-weight: 800;
+    }
+    .resource-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .step-card.testing { border-color: #ffd79a; background: linear-gradient(180deg, #fff, #fff9ed); }
+    .step-card.testing strong { color: #8a4b05; }
+
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item { padding: 18px 20px; }
+    .faq-item summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 900;
+      color: #172033;
+    }
+    .faq-item p {
+      margin: 14px 0 0;
+      color: #556070;
+      line-height: 1.75;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding: 28px;
+      color: #667085;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: #fafbfc;
+    }
+
+    @media (max-width: 1180px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        min-height: 64px;
+        padding: 10px 20px;
+      }
+      .nav { display: none; }
+      .hero-layout,
+      .visual-panel,
+      .intro-panel,
+      .roi-box { grid-template-columns: 1fr; }
+      .principle { grid-template-columns: 1fr; }
+      .pain-grid,
+      .ai-grid,
+      .ai-stats,
+      .value-grid,
+      .case-grid,
+      .step-grid,
+      .event-list { grid-template-columns: 1fr; }
+      .filters,
+      .intro-points,
+      .roi-output,
+      .roi-logic ol,
+      .principle-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar {
+        height: auto;
+        padding: 10px 16px;
+      }
+      .brand {
+        justify-content: flex-start;
+        min-width: 0;
+        white-space: normal;
+        font-size: 14px;
+        line-height: 1.35;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .brand-logo-img { width: 190px; }
+      .brand-title { font-size: 15px; }
+      .sangfor-logo {
+        flex: 0 0 auto;
+      }
+      .sangfor-text b { font-size: 14px; }
+      .sangfor-text span { font-size: 12px; }
+      .sangfor-mark {
+        width: 32px;
+        height: 32px;
+      }
+      .hero, section { padding-left: 18px; padding-right: 18px; }
+      .hero { padding-top: 44px; }
+      .principle p { font-size: 20px; }
+      .section-title { display: block; }
+      .section-title p { margin-top: 10px; }
+      .event-summary { display: block; }
+      .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <img class="brand-logo-img" src="assets/sangfor-security-logo.png" alt="深信服科技 深信服智安全" />
+      <span class="brand-title">AI时代下，不要安全脱管，要安全托管</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#ai-risk">AI加剧风险</a>
+      <a href="#pain">勒索冲击经营</a>
+      <a href="#events">事件查询</a>
+      <a href="#mss">安全托管介绍</a>
+      <a href="#value">关键价值</a>
+      <a href="#cases">客户案例</a>
+      <a href="#roi">投入产出</a>
+      <a href="#selfcheck">风险自评</a>
+      <a href="#next">安全体检</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">AI时代下，不要安全脱管，要安全托管</div>
+          <h1>别让一次勒索拖停业务</h1>
+          <p class="lead">核心系统一旦被加密，影响的不是几台电脑，而是生产、交付、回款和客户信任。这个页面帮助企业快速判断：业务能不能持续、数据能不能守住、出了问题责任能不能说清。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#events">查看江苏地区勒索事件</a>
+            <a class="button secondary" href="#roi">测算投入产出</a>
+          </div>
+        </div>
+        <aside class="principle">
+          <p>真正需要提前想清楚的，不是“有没有安全设备”，而是<strong>核心业务能不能持续、关键数据能不能守住、出了问题责任能不能说清。</strong></p>
+          <div class="principle-list">
+            <span>业务连续</span>
+            <span>数据安全</span>
+            <span>责任清晰</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ai-risk">
+      <div class="section-title">
+        <h2>AI 时代，勒索风险正在变快、变多、变便宜</h2>
+        <p>攻击者不一定认识企业，但自动化工具会持续寻找漏洞、账号和暴露入口。企业真正要防的是“无人看、没人管、来不及处置”。</p>
+      </div>
+      <div class="ai-panel">
+        <div class="ai-grid">
+          <article class="ai-card"><em>AI</em><strong>自主攻击常态化</strong><p>钓鱼、扫描、漏洞利用、勒索投放越来越自动化，攻击成本下降，攻击频次上升。</p></article>
+          <article class="ai-card"><em>0D</em><strong>漏洞武器化更快</strong><p>0day、Nday 从公开到利用的窗口被压缩，补丁慢、暴露久，就容易变成入口。</p></article>
+          <article class="ai-card"><em>ID</em><strong>身份成为突破口</strong><p>VPN、OA、SSO、远程运维账号一旦失陷，攻击者可能绕过边界防护进入内网。</p></article>
+          <article class="ai-card"><em>SMB</em><strong>企业成为批量目标</strong><p>攻击不先看规模，只看谁有漏洞、谁暴露公网、谁夜间无人值守、谁容易横向扩散。</p></article>
+        </div>
+        <div class="ai-stats">
+          <span>攻击更自动</span>
+          <span>利用更快速</span>
+          <span>入口更隐蔽</span>
+          <span>处置要 7×24</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="pain">
+      <div class="section-title">
+        <h2>勒索为什么会变成经营风险</h2>
+        <p>勒索的损失不只是一台电脑中毒，而是业务、数据、客户信任和管理责任同时受影响。</p>
+      </div>
+      <div class="pain-grid">
+        <article class="pain-card alert">
+          <strong>攻击不分企业大小</strong>
+          <p>AI 和自动化工具降低了攻击成本，公网暴露、弱口令、高危漏洞都会被批量扫描。</p>
+        </article>
+        <article class="pain-card">
+          <strong>夜间最容易失守</strong>
+          <p>大量攻击发生在非工作时间，第二天再发现时，核心系统可能已经被加密或横向扩散。</p>
+        </article>
+        <article class="pain-card">
+          <strong>备份不等于无损恢复</strong>
+          <p>恢复需要时间，期间 ERP、MES、财务、供应链可能无法使用，订单和现金流都会受影响。</p>
+        </article>
+        <article class="pain-card">
+          <strong>数据可能被窃取</strong>
+          <p>黑客常先偷数据再加密系统，即使恢复业务，也可能面临客户数据、订单信息泄露风险。</p>
+        </article>
+        <article class="pain-card">
+          <strong>客户信任会被影响</strong>
+          <p>甲方客户会担心供应商的信息安全能力，后续合作、审计和订单稳定性都可能受影响。</p>
+        </article>
+        <article class="pain-card">
+          <strong>责任需要说得清</strong>
+          <p>如果没有前置规划、监测记录和处置闭环，出事后很难解释风险已被持续管理。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="visual-section">
+      <div class="visual-panel">
+        <img src="assets/ransomware-risk.png" alt="勒索风险影响示意图" />
+        <div>
+          <div class="eyebrow">企业勒索风险痛点</div>
+          <h2 style="margin:14px 0 12px;font-size:34px;line-height:1.16;">一次中招，影响的不只是 IT</h2>
+          <div class="quote">勒索不分大小，夜间最危险；中招后影响的是订单、现金流和客户信任。真正需要提前想清楚的，是业务能不能持续、数据能不能守住、责任能不能说清。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="section-title">
+        <h2>江苏地区勒索事件查询</h2>
+        <p>按行业、地域和主要失陷原因查看相似事件。页面仅展示部分匹配样例，完整事件库可按需打开查询。</p>
+      </div>
+      <div class="event-panel">
+        <div class="filters">
+          <div class="filter">
+            <label for="industryFilter">行业</label>
+            <select id="industryFilter"></select>
+          </div>
+          <div class="filter">
+            <label for="regionFilter">城市 / 地域</label>
+            <select id="regionFilter"></select>
+          </div>
+          <div class="filter">
+            <label for="causeFilter">主要失陷原因</label>
+            <select id="causeFilter"></select>
+          </div>
+        </div>
+        <div class="event-summary">
+          <span id="eventSummary">已匹配 0 条事件，展示前 4 条。</span>
+          <a class="button secondary" target="_blank" rel="noreferrer" href="https://doc.weixin.qq.com/sheet/e3_AQgAXgYhAAkCNG8Dh0r37Rj2Ej1C3?scode=AI4AagdpABE2O73lb5AQgAXgYhAAk&tab=BB08J2">打开事件库</a>
+        </div>
+        <div class="event-list" id="eventList"></div>
+      </div>
+    </section>
+
+    <section id="mss">
+      <div class="section-title">
+        <h2>MSS 安全托管整体介绍</h2>
+        <p>把已有安全设备、云端能力和专家团队连接起来，形成持续监测、专家研判、快速处置和结果闭环。</p>
+      </div>
+      <div class="intro-panel">
+        <div class="intro-points">
+          <div class="intro-point"><strong>看得见</strong><p>资产、漏洞、告警、事件和处置结果统一呈现，安全状态能汇报、能追踪。</p></div>
+          <div class="intro-point"><strong>有人管</strong><p>7×24 小时专家监测与研判，覆盖夜间、周末、节假日等高风险时间段。</p></div>
+          <div class="intro-point"><strong>能闭环</strong><p>从发现、通报、遏制、溯源到修复建议和复测，避免问题反复出现。</p></div>
+          <div class="intro-point"><strong>有承诺</strong><p>通过 SLA、服务报告和效果承诺，让安全投入从“看不见”变成“可验证”。</p></div>
+        </div>
+        <aside class="video-card">
+          <div>
+            <strong>介绍视频与效果材料</strong>
+            <p>用于快速了解服务能力、典型防御效果和交付方式。</p>
+          </div>
+          <div class="mss-video-frame">
+            <video controls preload="metadata" poster="assets/mss-video-poster.png">
+              <source src="assets/mss-intro.mp4" type="video/mp4" />
+              当前浏览器不支持视频播放。
+            </video>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="section-title">
+        <h2>MSS 给企业的关键价值</h2>
+        <p>核心不是再买一套设备，而是让安全能力真正持续运转起来。</p>
+      </div>
+      <div class="value-grid">
+        <article class="value-card"><strong>从买设备到买效果</strong><p>持续监测、专家研判、事件处置和结果闭环，让投入对应到可见安全效果。</p></article>
+        <article class="value-card"><strong>补齐 7×24 短板</strong><p>覆盖夜间和节假日，降低发现晚、处置慢导致的业务中断风险。</p></article>
+        <article class="value-card"><strong>降低勒索损失</strong><p>通过暴露面排查、漏洞治理、威胁监测和快速遏制，减少核心系统停摆概率。</p></article>
+        <article class="value-card"><strong>支撑管理汇报</strong><p>用月报、季报、年报、风险闭环清单和 SLA，把安全工作变成管理成果。</p></article>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="section-title">
+        <h2>客户案例展示</h2>
+        <p>通过真实场景理解安全托管如何帮助企业降低风险、提升闭环效率和支撑管理汇报。</p>
+      </div>
+      <div class="case-grid">
+        <article class="case-card"><small>制造业</small><strong>核心系统防勒索</strong><p>围绕 ERP、MES、文件服务器和远程运维入口持续监测，发现异常后快速通报、遏制和推动修复。</p></article>
+        <article class="case-card"><small>供应链企业</small><strong>客户信任与审计支撑</strong><p>通过服务记录、风险闭环和阶段报告，支撑甲方客户审计、供应商安全问询和内部汇报。</p></article>
+        <article class="case-card"><small>多分支企业</small><strong>告警降噪与统一运营</strong><p>把分散设备、终端和云侧风险统一纳管，减少无效告警，让 IT 聚焦关键处置事项。</p></article>
+      </div>
+      <div class="resource-actions">
+        <a class="button primary" target="_blank" rel="noreferrer" href="https://docs.qq.com/slide/DT3FZbXZqRkR4dUtv">查看客户案例库</a>
+      </div>
+    </section>
+
+    <section id="roi">
+      <div class="section-title">
+        <h2>投入产出测算</h2>
+        <p>先看一次勒索导致的业务中断损失，再对比安全托管投入，判断投入是否具备合理性。</p>
+      </div>
+      <div class="roi-box">
+        <div class="roi-form">
+          <div class="roi-field">
+            <label for="revenue">年营收（万元）</label>
+            <input id="revenue" type="number" value="40000" min="0" />
+          </div>
+          <div class="roi-field">
+            <label for="days">核心业务中断天数</label>
+            <input id="days" type="number" value="2" min="0" step="0.5" />
+          </div>
+          <div class="roi-field">
+            <label for="cycle">勒索发生周期</label>
+            <select id="cycle">
+              <option value="2">2 年中一次勒索</option>
+              <option value="3" selected>3 年中一次勒索</option>
+              <option value="5">5 年中一次勒索</option>
+            </select>
+          </div>
+          <div class="roi-field">
+            <label for="investment">年度安全托管投入（万元）</label>
+            <input id="investment" type="number" value="50" min="0" />
+          </div>
+        </div>
+        <div class="roi-output">
+          <div class="metric"><span>日均营收</span><strong id="dailyRevenue">0</strong></div>
+          <div class="metric important"><span>单次业务中断损失</span><strong id="loss">0</strong></div>
+          <div class="metric"><span id="cycleInvestLabel">3 年安全投入</span><strong id="cycleInvest">0</strong></div>
+          <div class="metric"><span id="ratioLabel">3 年风险收益比</span><strong id="ratio">0 倍</strong></div>
+          <div class="roi-logic">
+            <strong>计算逻辑一眼看懂</strong>
+            <ol>
+              <li><b>1. 先算每天业务价值</b>日均营收 = 年营收 ÷ 365</li>
+              <li><b>2. 再算停摆损失</b>单次业务中断损失 = 日均营收 × 中断天数</li>
+              <li><b>3. 最后对比投入</b>风险收益比 = 单次中断损失 ÷ 周期内安全托管投入</li>
+            </ol>
+            <div class="roi-formula" id="roiFormula">输入数据后自动生成本次测算过程。</div>
+          </div>
+          <div class="roi-note" id="roiNote">测算用于形成管理层讨论口径，实际损失还应结合订单违约、客户流失、数据泄露、恢复人力和品牌影响综合评估。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="selfcheck">
+      <div class="section-title">
+        <h2>30 秒风险自评</h2>
+        <p>勾选符合现状的项，快速判断是否需要进一步做安全体检或全量测试。</p>
+      </div>
+      <div class="risk-panel">
+        <div class="panel-head">
+          <div>
+            <h2>企业勒索风险信号</h2>
+            <p>勾中越多，说明业务中断、数据泄露和追责风险越需要前置处理。</p>
+          </div>
+          <div class="score-stack">
+            <div class="score-badge impact"><div><strong id="impactScore">0</strong><span>综合影响分</span></div></div>
+            <div class="score-badge"><div><strong id="riskScore">0</strong><span>项命中</span></div></div>
+          </div>
+        </div>
+        <div class="checklist" id="checklist">
+          <label class="check-item"><input type="checkbox" data-weight="18" /><span><span class="check-title">年营收超过 4 亿</span><span class="check-desc">业务规模较大，单日中断损失更容易超过年度安全投入。</span></span></label>
+          <label class="check-item"><input type="checkbox" data-weight="22" /><span><span class="check-title">有 ERP、MES、财务、供应链等核心系统</span><span class="check-desc">系统停摆会直接影响生产、交付、结算或经营数据。</span></span></label>
+          <label class="check-item"><input type="checkbox" data-weight="14" /><span><span class="check-title">担心勒索或同行发生过勒索</span><span class="check-desc">攻击者常按漏洞和暴露面批量扫描，并不只挑大型企业。</span></span></label>
+          <label class="check-item"><input type="checkbox" data-weight="18" /><span><span class="check-title">IT 人员少，夜间和节假日没人持续看告警</span><span class="check-desc">很多攻击发生在非工作时间，发现晚会错过最佳处置窗口。</span></span></label>
+          <label class="check-item"><input type="checkbox" data-weight="14" /><span><span class="check-title">买过安全设备，但缺少持续运营</span><span class="check-desc">设备有告警不等于有人研判、处置和闭环。</span></span></label>
+          <label class="check-item"><input type="checkbox" data-weight="14" /><span><span class="check-title">有监管检查、攻防演练或客户审计压力</span><span class="check-desc">通报、整改和客户问责会把安全问题放大为管理问题。</span></span></label>
+        </div>
+        <div class="result" id="riskResult">勾中 2 项以上，建议先做轻量体检；勾中 3 项以上，建议进入全量测试评估。</div>
+      </div>
+    </section>
+
+    <section id="next">
+      <div class="section-title">
+        <h2>如何进一步判断风险</h2>
+        <p>如果自评命中多项风险，可以从公开介绍入口了解两种评估方式，再结合企业实际情况选择下一步。</p>
+      </div>
+      <div class="step-grid">
+        <article class="step-card">
+          <strong>轻量体检</strong>
+          <p>面向所有企业的基础风险确认方式，重点了解公网暴露、高危漏洞、弱口令、终端风险和备份恢复短板，适合先低门槛判断风险是否存在。</p>
+          <div class="resource-actions">
+            <a class="button secondary" target="_blank" rel="noreferrer" href="https://docs.qq.com/pdf/DT0xSUVFoTWdEZWZJ">了解安全体检</a>
+          </div>
+        </article>
+        <article class="step-card testing">
+          <strong>全量测试</strong>
+          <p>面向有进一步验证需求的企业，完整了解安全托管的监测、研判、通报、处置和报告闭环。全量测试需要排队，6-8 月受 HVV 影响，排队周期通常较长。</p>
+          <div class="resource-actions">
+            <a class="button secondary" target="_blank" rel="noreferrer" href="https://docs.qq.com/sheet/DT0htdnZkdkFQT0Rt?tab=000001">了解全量测试</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-title">
+        <h2>常见问题 FAQ</h2>
+        <p>围绕企业最常见的疑问，用业务语言解释安全托管的必要性。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>我们已经有防火墙、杀毒软件了，为什么还需要 MSS？</summary>
+          <p>防火墙、杀毒软件解决的是“有没有安全能力”，MSS 解决的是“有没有人持续运营”。很多企业设备买了，但告警没人看、策略没人调、漏洞没人闭环，真正出事时还是发现晚、处置慢。MSS 的价值是让已有安全能力持续运转起来。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我们的数据接入云端，会不会不安全？</summary>
+          <p>MSS 接入的是必要的安全日志、高危资产风险、告警和处置过程信息，不采集业务数据。比如分析约 2GB 流量数据，通常只上传约 1MB 安全日志，传输量约为 2000:1。安全性主要通过四方面保障：第一，数据传输过程加密；第二，云端服务人员通过云桌面开展服务，数据锁定在深信服平台内，不能随意下载或带走；第三，深信服会与客户签订保密协议，并以上市公司身份承担合规和信誉背书；第四，已有大量同行客户采用类似接入方式，实践中未出现因 MSS 接入导致的业务数据安全风险。</p>
+        </details>
+        <details class="faq-item">
+          <summary>MSS 的服务组件需要怎么接入？最小化和推荐方案分别是什么？</summary>
+          <p>MSS 可根据客户现有安全基础分阶段接入，不要求一次性替换原有设备。最小化方案建议采用 STA（租赁） + 防火墙联动模块 + TSS 漏洞扫描工具：STA 用于采集网络流量、发现潜伏威胁和攻击行为；防火墙联动模块用于与现有防火墙协同阻断和策略联动，防火墙不要求必须是深信服，只要第三方防火墙在兼容性列表内即可；TSS 用于资产识别、漏洞扫描、弱口令检测和风险评估，需要客户提供虚拟机资源部署。推荐方案建议采用 STA + aES + TSS + 防火墙联动模块，进一步补齐终端检测响应能力，让网络、终端、资产、漏洞和处置闭环更完整。</p>
+        </details>
+        <details class="faq-item">
+          <summary>MSS 和应急响应有什么区别？</summary>
+          <p>应急响应是出事后的止血，MSS 是持续运营。应急响应通常是在事件发生后进行排查、清除和恢复；MSS 则会在日常持续做资产梳理、漏洞排查、威胁监测、专家研判、事件通报、处置闭环和复盘改进，目标是减少事件发生概率，并在事件发生时更快发现、更快控制影响。</p>
+        </details>
+        <details class="faq-item">
+          <summary>服务效果怎么看得见？</summary>
+          <p>服务效果可以通过服务大屏、移动端 Portal、PC Portal、服务群、工单记录、周报、月报和阶段汇报持续呈现。客户可以看到风险资产、威胁事件、研判过程、处置进展、闭环结果和安全趋势。简单说，不只是“做了服务”，而是能看到服务过程和结果。</p>
+        </details>
+        <details class="faq-item">
+          <summary>保险的理赔范围是什么？</summary>
+          <p>保险主要覆盖两类损失：第一类是安全事件发生后的显性支出，例如勒索事件中的赎金支出、应急处置、系统恢复等直接费用；第二类是因网络安全事件导致业务中断产生的经营损失，例如产线停摆、业务系统中断、订单交付受影响带来的损失。最终是否赔付、赔付范围和金额，需要结合正式保险条款，并由专业机构参与定损。</p>
+        </details>
+        <details class="faq-item">
+          <summary>会不会影响我们现有业务系统运行，甚至造成业务中断？</summary>
+          <p>MSS 交付会遵循“最小影响”原则，组件接入、扫描评估、策略调整和联动处置都会提前明确范围和授权边界。在项目启动会上，会与客户约定紧急事件下深信服的处理边界。对于 MES、ERP、生产系统等核心业务，一旦涉及可能影响业务运行的联动处置，必须先获得客户授权，深信服才会执行相关操作。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我们 IT 人员自己做安全运维不行吗？</summary>
+          <p>如果要达到同等效果，企业需要同时具备安全运营平台、7×24 小时安全值守团队、安全响应专家、事件处置流程和持续报告机制。理论上可以自建，但建设成本高、周期长，最终效果也不容易量化验证。对绝大多数企业来说，自建安全运营的 TCO 通常不如直接采购 MSS，因此更建议通过 MSS 快速获得持续运营能力。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我们有备份，中勒索后通过备份恢复不就可以了吗？</summary>
+          <p>备份能降低损失，但不等于没有损失。第一，业务恢复需要时间，恢复期间 ERP、MES、财务、供应链等系统停摆，会影响订单、交付和结算。第二，现在很多勒索攻击会先窃取数据再加密系统，即使业务恢复，也可能存在客户资料、订单数据、经营数据等机密信息泄露风险。第三，部分攻击会专门针对备份系统，现实中也有客户备份被加密或破坏，导致业务恢复难度大幅增加，甚至出现整体业务长时间停摆。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">AI时代下，不要安全脱管，要安全托管 · 用于客户现场风险沟通与方案评估</footer>
+
+  <script src="assets/events.js"></script>
+  <script>
+    const eventSource = window.EVENT_SOURCE || [];
+
+    function uniqueValues(key) {
+      return ["全部", ...new Set(eventSource.map(item => item[key]))];
+    }
+
+    function fillSelect(id, values) {
+      const select = document.getElementById(id);
+      select.innerHTML = values.map(value => `<option value="${value}">${value}</option>`).join("");
+    }
+
+    fillSelect("industryFilter", uniqueValues("industry"));
+    fillSelect("regionFilter", uniqueValues("region"));
+    fillSelect("causeFilter", uniqueValues("cause"));
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function safeEventTitle(item) {
+      const type = item.attackType && item.attackType !== "未标注" ? item.attackType : "安全事件";
+      return `${item.region || "江苏"}${item.industry || ""}企业${type}事件`;
+    }
+
+    function safeEventDetail(item) {
+      if (item.detail) {
+        return item.detail;
+      }
+      const type = item.attackType && item.attackType !== "未标注" ? item.attackType : "网络安全事件";
+      const time = item.time || "近期";
+      const cause = item.cause || "安全薄弱点";
+      const target = item.industry ? `某${item.industry}企业` : "某企业";
+      return `${time}，${item.region || "江苏"}${target}发生${type}，主要失陷原因与${cause}相关。事件摘要已做客户脱敏，仅用于判断相似风险场景。`;
+    }
+
+    function safeEventImpact(item) {
+      if (item.impact) {
+        return item.impact;
+      }
+      if ((item.attackType || "").includes("勒索")) {
+        return "可能造成核心系统中断、服务器或终端被加密、数据恢复周期拉长、订单交付受影响，并带来应急处置、系统重建和管理追责压力。";
+      }
+      if ((item.attackType || "").includes("银狐")) {
+        return "可能造成员工受骗、内部沟通秩序受扰、终端排查和安全意识培训成本增加，并影响企业内部信任与管理形象。";
+      }
+      if ((item.attackType || "").includes("钓鱼")) {
+        return "可能造成付款流程被篡改、资金损失、合作关系受损、法律纠纷和财务内控整改压力。";
+      }
+      return "可能造成业务系统卡顿或中断、运维成本上升、权限被接管和数据泄露风险，需要进一步排查并闭环整改。";
+    }
+
+    function renderEvents() {
+      const industry = document.getElementById("industryFilter").value;
+      const region = document.getElementById("regionFilter").value;
+      const cause = document.getElementById("causeFilter").value;
+      const matched = eventSource.filter(item =>
+        (industry === "全部" || item.industry === industry) &&
+        (region === "全部" || item.region === region) &&
+        (cause === "全部" || item.cause === cause)
+      );
+      const shown = matched.slice(0, 4);
+      document.getElementById("eventSummary").textContent = `已匹配 ${matched.length} 条事件，展示前 ${shown.length} 条。`;
+      document.getElementById("eventList").innerHTML = shown.length
+        ? shown.map(item => `
+          <article class="event-card">
+            <strong>${escapeHtml(safeEventTitle(item))}</strong>
+            <div class="event-tags">
+              <span class="tag">${escapeHtml(item.industry)}</span>
+              <span class="tag">${escapeHtml(item.region)}</span>
+              <span class="tag">${escapeHtml(item.cause)}</span>
+              <span class="tag">${escapeHtml(item.time)}</span>
+              ${(item.lossTags || []).map(tag => `<span class="tag loss-tag">${escapeHtml(tag)}</span>`).join("")}
+            </div>
+            <p>${escapeHtml(safeEventDetail(item))}</p>
+            <p style="margin-top:8px;"><strong style="font-size:14px;color:#334155;display:inline;">影响：</strong>${escapeHtml(safeEventImpact(item))}</p>
+          </article>
+        `).join("")
+        : `<article class="event-card"><strong>暂无匹配事件</strong><p>可调整筛选条件，或打开完整事件库进一步查询。</p></article>`;
+    }
+
+    ["industryFilter", "regionFilter", "causeFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderEvents);
+    });
+    renderEvents();
+
+    function updateRisk() {
+      const checked = [...document.querySelectorAll("#checklist input:checked")];
+      const score = checked.length;
+      const impact = checked.reduce((sum, input) => sum + Number(input.dataset.weight || 0), 0);
+      const scoreEl = document.getElementById("riskScore");
+      const impactEl = document.getElementById("impactScore");
+      const result = document.getElementById("riskResult");
+      scoreEl.textContent = score;
+      impactEl.textContent = impact;
+      result.className = "result";
+      if (impact >= 60) {
+        result.classList.add("strong");
+        result.textContent = `勒索综合影响分 ${impact}/100，属于高影响风险：建议做全量测试评估，确认暴露面、监测响应和闭环处置能力。`;
+      } else if (impact >= 35) {
+        result.textContent = `勒索综合影响分 ${impact}/100，属于中等影响风险：建议先做轻量体检，确认公网暴露、漏洞、弱口令和备份恢复风险。`;
+      } else {
+        result.classList.add("good");
+        result.textContent = `勒索综合影响分 ${impact}/100，当前命中项较少，但仍建议定期复核核心系统、备份恢复和夜间响应机制。`;
+      }
+    }
+    document.querySelectorAll("#checklist input").forEach(input => input.addEventListener("change", updateRisk));
+    updateRisk();
+
+    function formatWan(value) {
+      const n = Number.isFinite(value) ? value : 0;
+      return `${n.toLocaleString("zh-CN", { maximumFractionDigits: 1 })} 万`;
+    }
+
+    function updateRoi() {
+      const revenue = Number(document.getElementById("revenue").value) || 0;
+      const days = Number(document.getElementById("days").value) || 0;
+      const cycle = Number(document.getElementById("cycle").value) || 1;
+      const investment = Number(document.getElementById("investment").value) || 0;
+      const daily = revenue / 365;
+      const loss = daily * days;
+      const cycleInvest = investment * cycle;
+      const ratio = cycleInvest > 0 ? loss / cycleInvest : 0;
+      document.getElementById("dailyRevenue").textContent = formatWan(daily);
+      document.getElementById("loss").textContent = formatWan(loss);
+      document.getElementById("cycleInvestLabel").textContent = `${cycle} 年安全投入`;
+      document.getElementById("cycleInvest").textContent = formatWan(cycleInvest);
+      document.getElementById("ratioLabel").textContent = `${cycle} 年风险收益比`;
+      document.getElementById("ratio").textContent = `${ratio.toLocaleString("zh-CN", { maximumFractionDigits: 1 })} 倍`;
+      document.getElementById("roiFormula").textContent = `本次测算：年营收 ${formatWan(revenue)} ÷ 365 = 日均营收 ${formatWan(daily)}；中断 ${days} 天约损失 ${formatWan(loss)}；${cycle} 年安全托管投入 ${formatWan(cycleInvest)}，单次中断损失约为周期投入的 ${ratio.toLocaleString("zh-CN", { maximumFractionDigits: 1 })} 倍。`;
+      document.getElementById("roiNote").textContent = `按 ${cycle} 年中发生一次勒索测算，单次业务中断损失约 ${formatWan(loss)}，${cycle} 年安全投入约 ${formatWan(cycleInvest)}。该结果还未计入订单违约、客户流失、数据泄露、恢复人力和品牌影响。`;
+    }
+    ["revenue", "days", "cycle", "investment"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateRoi);
+      document.getElementById(id).addEventListener("change", updateRoi);
+    });
+    updateRoi();
+  </script>
+</body>
+</html>
